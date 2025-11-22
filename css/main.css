@@ -1,0 +1,150 @@
+/** @format */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --dark: #0d0d0d;
+  --light: #f9f6f6;
+  --sidebar-width: 340px;
+  --badge-text: #055160;
+}
+
+body {
+  background: var(--dark);
+  color: var(--light);
+  overflow-x: hidden;
+  font-family: system-ui, sans-serif;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.badge-text {
+  color: var(--badge-text);
+}
+.sidebar {
+  width: var(--sidebar-width);
+  transform: translateX(-340px);
+  transition: transform 0.5s ease;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar-left {
+  width: 80%;
+  background-color: var(--dark);
+  color: var(--light);
+}
+
+.sidebar-right {
+  width: 20%;
+  background-color: var(--light);
+  color: var(--dark);
+}
+
+/* Links Animation */
+.nav-links li {
+  transform: translateY(40px);
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.sidebar.open .nav-links li {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.nav-links li:nth-child(1) {
+  transition-delay: 0.2s;
+}
+.nav-links li:nth-child(2) {
+  transition-delay: 0.3s;
+}
+.nav-links li:nth-child(3) {
+  transition-delay: 0.4s;
+}
+.nav-links li:nth-child(4) {
+  transition-delay: 0.5s;
+}
+.nav-links li:nth-child(5) {
+  transition-delay: 0.6s;
+}
+
+/* Overlay */
+.layer,
+#overlay {
+  inset: 0;
+}
+input::placeholder {
+  color: #7b8b87 !important;
+}
+
+.layer-img {
+  top: 100%;
+  transition: all 0.5s ease;
+  background-color: #f9f6f6ca;
+  opacity: 0;
+}
+.inner:hover .layer-img {
+  top: 0;
+  opacity: 1;
+}
+
+/* From Uiverse.io by arshshaikh06 */ 
+.spinner {
+  background-image: linear-gradient(rgb(186, 66, 255) 35%,rgb(0, 225, 255));
+  width: 100px;
+  height: 100px;
+  animation: spinning82341 1.7s linear infinite, hue 1s ease-in-out infinite;
+  text-align: center;
+  border-radius: 50px;
+  filter: blur(1px);
+  box-shadow: 0px -5px 20px 0px rgb(186, 66, 255), 0px 5px 20px 0px rgb(0, 225, 255);
+}
+
+.spinner1 {
+  background-color: rgb(36, 36, 36);
+  width: 100px;
+  height: 100px;
+  border-radius: 50px;
+  filter: blur(10px);
+}
+
+@keyframes spinning82341 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hue {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* Media Side Bar*/
+
+@media (min-width: 768px) {
+  .sidebar {
+    transform: translateX(-273px);
+  }
+  .sidebar-left {
+    display: flex;
+  }
+}

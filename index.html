@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Amir Shahin" />
+    <title>Yummy</title>
+    <link rel="icon" href="./logo.png" />
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="./css/all.min.css" />
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="./css/main.css" />
+  </head>
+
+  <body>
+    <!-- Toggle Button (Mobile Only) -->
+    <button
+      id="toggleMenu"
+      class="btn border-0 bg-transparent text-light d-md-none position-fixed top-0 start-0 m-3 z-3"
+    >
+      <i class="fa-solid fa-bars fa-2xl"></i>
+    </button>
+
+    <nav
+      id="sidebar"
+      class="sidebar d-flex position-fixed top-0 start-0 vh-100 z-3"
+    >
+      <!-- Left Section -->
+      <div class="sidebar-left p-4 d-flex flex-column justify-content-between">
+        <!-- Links -->
+        <ul class="nav-links d-flex flex-column gap-2 pt-1">
+          <li>
+            <button
+              id="searchBtn"
+              class="menu-link btn text-light w-100 text-start"
+            >
+              Search
+            </button>
+          </li>
+          <li>
+            <button
+              id="categoriesBtn"
+              class="menu-link btn text-light w-100 text-start"
+            >
+              Categories
+            </button>
+          </li>
+          <li>
+            <button
+              id="areaBtn"
+              class="menu-link btn text-light w-100 text-start"
+            >
+              Area
+            </button>
+          </li>
+          <li>
+            <button
+              id="ingredientsBtn"
+              class="menu-link btn text-light w-100 text-start"
+            >
+              Ingredients
+            </button>
+          </li>
+          <li>
+            <button
+              id="contactUsBtn"
+              class="menu-link btn text-light w-100 text-start"
+            >
+              Contact Us
+            </button>
+          </li>
+        </ul>
+
+        <div class="footer">
+          <ul class="d-flex gap-2 mb-2">
+            <li><i class="fa-brands fa-facebook cursor-pointer"></i></li>
+            <li><i class="fa-brands fa-x-twitter cursor-pointer"></i></li>
+            <li><i class="fa-solid fa-globe cursor-pointer"></i></li>
+          </ul>
+          <p class="m-0">Copyright AS© 2025 All Rights</p>
+          <span>Reserved.</span>
+        </div>
+      </div>
+
+      <!-- Right Section -->
+      <div
+        class="sidebar-right d-flex flex-column align-items-center justify-content-between py-4 px-2"
+      >
+        <div class="logo" style="width: 45px">
+          <img src="./logo.png" class="w-100 d-block" />
+        </div>
+
+        <button id="toggleMenuDesktop" class="border-0 bg-transparent">
+          <i class="fa-solid fa-bars fa-2xl text-dark"></i>
+        </button>
+
+        <div>
+          <ul class="text-dark text-center">
+            <li class="mb-3">
+              <i class="fa-solid fa-globe fa-lg cursor-pointer"></i>
+            </li>
+            <li>
+              <i class="fa-solid fa-share-nodes fa-lg cursor-pointer"></i>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="d-flex flex-column justify-content-center">
+      <section
+        id="loadingScreen"
+        class="position-fixed layer align-items-center justify-content-center z-2 bg-light bg-opacity-10 d-none"
+      >
+        <div class="spinner">
+          <div class="spinner1"></div>
+        </div>
+      </section>
+      <section
+        id="searchInputs"
+        class="pt-5 px-4 justify-content-center d-none"
+      >
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-md-5">
+              <div class="my-3">
+                <input
+                  type="text"
+                  class="form-control bg-transparent text-white"
+                  id="nameMeal"
+                  placeholder="Search By Name"
+                />
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="my-3">
+                <input
+                  type="text"
+                  class="form-control bg-transparent text-white"
+                  id="letterMeal"
+                  maxlength="1"
+                  placeholder="Search By First Letter"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="contactUsForm" class="pt-5 px-4 d-none">
+        <div class="container">
+          <form class="row g-4 justify-content-center pt-3">
+            <div class="col-md-5 offset-md-1">
+              <input
+                type="text"
+                class="form-control bg-info-subtle fw-semibold mb-3"
+                id="nameInput"
+                placeholder="Enter Your Name"
+              />
+              <p
+                id="nameError"
+                class="fs-5 p-2 text-center alert alert-danger d-none"
+              ></p>
+            </div>
+            <div class="col-md-5">
+              <input
+                type="email"
+                class="form-control bg-info-subtle fw-semibold mb-3"
+                id="emailInput"
+                placeholder="Enter Your Email"
+              />
+              <p
+                id="emailError"
+                class="fs-5 p-2 text-center alert alert-danger d-none"
+              ></p>
+            </div>
+            <div class="col-md-5 offset-md-1">
+              <input
+                type="tel"
+                class="form-control bg-info-subtle fw-semibold mb-3"
+                id="phoneInput"
+                placeholder="Enter Your Phone"
+              />
+              <p
+                id="phoneError"
+                class="fs-5 p-2 text-center alert alert-danger d-none"
+              ></p>
+            </div>
+            <div class="col-md-5">
+              <input
+                type="number"
+                class="form-control bg-info-subtle fw-semibold mb-3"
+                id="ageInput"
+                placeholder="Enter Your Age"
+              />
+              <p
+                id="ageError"
+                class="fs-5 p-2 text-center alert alert-danger d-none"
+              ></p>
+            </div>
+            <div class="col-md-5 offset-md-1">
+              <input
+                type="password"
+                class="form-control bg-info-subtle fw-semibold mb-3"
+                id="passInput"
+                placeholder="Enter Your Password"
+              />
+              <p
+                id="passError"
+                class="fs-5 p-2 text-center alert alert-danger d-none"
+              ></p>
+            </div>
+            <div class="col-md-5">
+              <input
+                type="password"
+                class="form-control bg-info-subtle fw-semibold mb-3"
+                id="rePassInput"
+                placeholder="Re Password"
+              />
+              <p
+                id="rePassError"
+                class="fs-5 p-2 text-center alert alert-danger d-none"
+              ></p>
+            </div>
+            <div class="col-md-10 offset-md-1">
+              <p
+                id="allError"
+                class="fs-5 p-2 text-center alert alert-danger d-none"
+              ></p>
+            </div>
+            <div class="col-md-10 offset-md-1 text-center">
+              <button id="submitBtn" class="btn btn-danger">Submit</button>
+            </div>
+          </form>
+        </div>
+      </section>
+      <section class="py-5 px-4">
+        <div class="container mt-5">
+          <div class="row g-4" id="rowData"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="overlay" class="position-fixed z-2 d-none"></div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/contactUs.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
